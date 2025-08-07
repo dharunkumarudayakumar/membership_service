@@ -1,0 +1,61 @@
+{
+  "name": "membership-service",
+  "version": "1.0.0",
+  "description": "Production-grade microservices-based membership management system",
+  "main": "index.js",
+  "scripts": {
+    "install:all": "npm install && cd customer-service && npm install && cd ../auth-service && npm install && cd ../company-service && npm install && cd ../validation-service && npm install && cd ../notification-service && npm install",
+    "start:all": "concurrently \"npm run start:customer\" \"npm run start:auth\" \"npm run start:company\" \"npm run start:validation\" \"npm run start:notification\"",
+    "start:customer": "cd customer-service && npm start",
+    "start:auth": "cd auth-service && npm start",
+    "start:company": "cd company-service && npm start",
+    "start:validation": "cd validation-service && npm start",
+    "start:notification": "cd notification-service && npm start",
+    "dev:all": "concurrently \"npm run dev:customer\" \"npm run dev:auth\" \"npm run dev:company\" \"npm run dev:validation\" \"npm run dev:notification\"",
+    "dev:customer": "cd customer-service && npm run dev",
+    "dev:auth": "cd auth-service && npm run dev",
+    "dev:company": "cd company-service && npm run dev",
+    "dev:validation": "cd validation-service && npm run dev",
+    "dev:notification": "cd notification-service && npm run dev",
+    "test:all": "npm run test:customer && npm run test:auth && npm run test:company && npm run test:validation && npm run test:notification",
+    "test:customer": "cd customer-service && npm test",
+    "test:auth": "cd auth-service && npm test",
+    "test:company": "cd company-service && npm test",
+    "test:validation": "cd validation-service && npm test",
+    "test:notification": "cd notification-service && npm test",
+    "lint:all": "npm run lint:customer && npm run lint:auth && npm run lint:company && npm run lint:validation && npm run lint:notification",
+    "lint:customer": "cd customer-service && npm run lint",
+    "lint:auth": "cd auth-service && npm run lint",
+    "lint:company": "cd company-service && npm run lint",
+    "lint:validation": "cd validation-service && npm run lint",
+    "lint:notification": "cd notification-service && npm run lint",
+    "build:all": "npm run build:customer && npm run build:auth && npm run build:company && npm run build:validation && npm run build:notification",
+    "build:customer": "cd customer-service && npm run build",
+    "build:auth": "cd auth-service && npm run build",
+    "build:company": "cd company-service && npm run build",
+    "build:validation": "cd validation-service && npm run build",
+    "build:notification": "cd notification-service && npm run build",
+    "migrate": "cd customer-service && npm run migrate",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "keywords": [
+    "microservices",
+    "membership",
+    "nodejs",
+    "mysql",
+    "kafka",
+    "express"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+} 
